@@ -444,7 +444,7 @@ $('copy-link').onclick = () => {
 $('copy-credit').onclick = () => {
   const source = canonical ? ` (${canonical}#scene/${state.selected.id})` : '';
   const note = state.lang === 'zh' ? '未修改' : 'Unmodified';
-  copyText(`Little States — ${title(state.selected)}${source} © 2026 EDDIE NG · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · ${note}`, 'creditCopied');
+  copyText(`Little States — ${title(state.selected)}${source} © 2026 Eddie Wu · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · ${note}`, 'creditCopied');
 };
 
 function showItem(item) {
