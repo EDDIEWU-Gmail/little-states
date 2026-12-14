@@ -4,7 +4,7 @@
 
 **120 hand-drawn illustrations** for empty states, loading screens, errors, permission requests, and action feedback.
 
-[下载素材包 · Download ZIP](dist/assets/little-states-complete.zip?raw=true) · [署名示例 · Attribution](dist/assets/ATTRIBUTION.md) · [English only](README.en.md)
+[在线图库 · Live gallery](https://eddiewu-gmail.github.io/little-states/) · [下载素材包 · Download ZIP](dist/assets/little-states-complete.zip?raw=true) · [署名示例 · Attribution](dist/assets/ATTRIBUTION.md) · [English only](README.en.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="dist/social.png">
@@ -60,9 +60,9 @@ Run this command from the repository root. The gallery needs no npm packages.
 python3 -m http.server 8773 --bind 127.0.0.1 --directory dist
 ```
 
-打开[本地图库](http://127.0.0.1:8773/)或直接试用[没有搜索结果](http://127.0.0.1:8773/#scene/no-search-results)。在「应用示例」中查看插图在文档、搜索和待办界面中的效果。
+打开[本地图库](http://127.0.0.1:8773/)，也可以在线试用[没有搜索结果](https://eddiewu-gmail.github.io/little-states/#scene/no-search-results)。在「应用示例」中查看插图在文档、搜索和待办界面中的效果。
 
-Open the [local gallery](http://127.0.0.1:8773/) or try [No search results](http://127.0.0.1:8773/#scene/no-search-results). Choose **In context** to see examples in document, search, and to-do interfaces.
+Open the [local gallery](http://127.0.0.1:8773/) or try [No search results](https://eddiewu-gmail.github.io/little-states/#scene/no-search-results). Choose **In context** to see examples in document, search, and to-do interfaces.
 
 | 操作 · Action | 说明 · How it works |
 | --- | --- |

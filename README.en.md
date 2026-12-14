@@ -1,6 +1,6 @@
 # Little States
 
-[简体中文](README.md) · [Download the full library](dist/assets/little-states-complete.zip?raw=true) · [Artwork license and credit](dist/assets/ATTRIBUTION.md#attribution-and-reuse)
+[Live gallery](https://eddiewu-gmail.github.io/little-states/) · [简体中文](README.md) · [Download the full library](dist/assets/little-states-complete.zip?raw=true) · [Artwork license and credit](dist/assets/ATTRIBUTION.md#attribution-and-reuse)
 
 Little States is a hand-drawn illustration library for product interfaces. It covers empty content, loading, errors, permissions, and feedback, alongside situations specific to documents, screen capture, to-do lists, and clocks.
 
@@ -31,7 +31,7 @@ The library covers **120 distinct scenarios**. Two themes and five formats per s
 
 ## Browse and use
 
-- **Web gallery.** Search and filter by product, switch between English and Chinese, preview light and dark themes, and toggle animation. Once GitHub Pages is deployed, find the gallery in the repository's **About** section.
+- **Web gallery.** Search and filter by product, switch between English and Chinese, preview light and dark themes, and toggle animation. Visit the [live gallery](https://eddiewu-gmail.github.io/little-states/).
 - **Offline gallery.** Extract the full library and open its `index.html`. The ZIP also includes a CSV index, a JSON catalog, and contact sheets for both themes.
 - **Individual files.** Browse the [artwork folders](dist/assets) by theme and format. Filenames match the `id` field in the [catalog](dist/catalog.json). When embedding animated WebP or GIF, use the matching still asset for users who request reduced motion.
 
@@ -43,7 +43,7 @@ python3 -m http.server 8773 --bind 127.0.0.1 --directory dist
 
 ## Try a scene
 
-Open [No search results](http://127.0.0.1:8773/#scene/no-search-results) on the local server. Use **In context** to compare three sample interfaces. On the web, **Copy link** opens this illustration directly. Local server links only work on your device. **Copy SVG** follows the selected format, using the animated SVG for WebP or GIF and the still SVG for PNG. **Copy credit** assumes the original is unchanged. Describe your edits if you adapt the artwork.
+Open [No search results](https://eddiewu-gmail.github.io/little-states/#scene/no-search-results) in the live gallery. Use **In context** to compare three sample interfaces. On the web, **Copy link** opens this illustration directly. Local server links only work on your device. **Copy SVG** follows the selected format, using the animated SVG for WebP or GIF and the still SVG for PNG. **Copy credit** assumes the original is unchanged. Describe your edits if you adapt the artwork.
 
 ![Still artwork in light and dark themes](docs/little-states-preview.png)
 
