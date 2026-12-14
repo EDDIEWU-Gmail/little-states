@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Little States</title>
+  <rect width="32" height="32" rx="7" fill="#dda890"/>
+  <g fill="none" stroke="#141413" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 8q6-1 11 3 2-1.6 4-2M5 8v15q6-1 11 3 5-4 11-3V13M16 11v15"/>
+    <path d="M25 4q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z" fill="#141413"/>
+  </g>
+</svg>

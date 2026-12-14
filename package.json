@@ -1,0 +1,12 @@
+{
+  "name": "little-states",
+  "version": "2.3.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/previews.mjs && python3 scripts/build_release.py",
+    "test": "node --check dist/app.js && python3 scripts/check_release.py"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
+  }
+}
