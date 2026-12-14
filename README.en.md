@@ -12,7 +12,7 @@ Little States is a hand-drawn illustration library for product interfaces. It co
 
 ## Illustrations and formats
 
-The library covers **120 distinct scenarios**. Light and dark versions, still and animated versions, and different file formats count as one scenario. Every illustration comes in both light and dark themes on a transparent 16:9 canvas.
+The library covers **120 distinct scenarios**. Two themes and five formats per scene give you 1,200 files in total. Every illustration comes in both light and dark themes on a transparent 16:9 canvas.
 
 | Format | Dimensions | Use |
 | --- | --- | --- |
@@ -62,6 +62,8 @@ npm test
 The build uses Sharp for cover layouts and contact sheets. It does not redraw illustrations. See the [publishing guide](PUBLISHING.md) for the release checklist.
 
 ## License
+
+© 2026 [Eddie Wu](https://eddiewu.art)
 
 - **Website code and tools** are available under the [MIT License](LICENSE).
 - **Illustrations, illustration previews, and catalog content** are available under [CC BY 4.0](dist/assets/LICENSE.txt). Commercial use and adaptations are permitted with appropriate credit, a license link, and a note about modifications. [Attribution example](dist/assets/ATTRIBUTION.md#attribution-and-reuse)

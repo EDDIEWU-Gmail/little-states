@@ -14,7 +14,7 @@
 
 ## 发布流程
 
-1. 确认版权署名和原始素材的再授权权利。当前文件按网站代码 MIT、插图及场景目录 CC BY 4.0 草拟，署名沿用本地 Git 作者名 **EDDIE NG**。如有调整，同步更新根目录许可、素材目录署名、dist/app.js 的复制署名、双语 README 和 Release 文案，然后重新构建。
+1. 确认版权署名和原始素材的再授权权利。当前文件按网站代码 MIT、插图及场景目录 CC BY 4.0 草拟，公开署名为 **Eddie Wu**。如有调整，同步更新根目录许可、素材目录署名、dist/app.js 的复制署名、双语 README 和 Release 文案，然后重新构建。
 2. 在目标 GitHub 账户下创建公开仓库，以 `main` 作为默认分支。首次上传可以使用整理好的 GitHub 源码包，解压后将其中的源码与隐藏的 `.github` 目录一起纳入 Git。源码包排除了当前工作区的 Sites 配置和 Git 历史。
 3. 在仓库 **Settings → Pages → Build and deployment** 中把 **Source** 设为 **GitHub Actions**。提交到 `main` 后，工作流会验证并发布 `dist/`。首次推送早于 Pages 设置时，在 **Actions** 里手动运行 **Deploy GitHub Pages**。
 4. 在 **Releases** 创建 `v2.3.0`，粘贴首发文案并上传 `dist/assets/little-states-complete.zip` 作为附件。这个文件包含可离线使用的图库。
