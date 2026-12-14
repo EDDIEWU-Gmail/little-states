@@ -1,61 +1,82 @@
-# Little States · 缺省插图库
+# Little States · 界面状态插图库
 
-[English](README.en.md) · [下载完整素材包](dist/assets/little-states-complete.zip?raw=true) · [插图许可与署名](dist/assets/ATTRIBUTION.md)
+**120 张手绘插图**，为产品中的空状态、加载、错误、权限请求和操作反馈而绘制。
 
-Little States 是一套为产品界面绘制的手绘插图库。它覆盖空内容、加载、错误、权限、操作反馈，以及文档、截图、待办和时钟工具中的具体状态。
+**120 hand-drawn illustrations** for empty states, loading screens, errors, permission requests, and action feedback.
+
+[下载素材包 · Download ZIP](dist/assets/little-states-complete.zip?raw=true) · [署名示例 · Attribution](dist/assets/ATTRIBUTION.md) · [English only](README.en.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="dist/social.png">
-  <img src="docs/cover.gif" alt="Little States · 文档、搜索与暂停计时三种场景" width="1200">
+  <img src="docs/cover.gif" alt="暂无文档、没有搜索结果、计时暂停 · No documents, no search results, and a paused timer" width="1200">
 </picture>
 
+## 插图与格式 · Illustrations and formats
 
-## 插图和格式
+每张插图对应一种界面场景，采用透明的 16∶9 画布。**120 张插图 × 2 套主题（浅色、深色）× 5 种格式 = 1,200 个文件**。
 
-共 **120 种独立表意场景**。每种场景提供 2 套主题 × 5 种格式，合计 1,200 个文件。每个场景提供浅色和深色两套素材，画布为 16:9，背景透明。
+Each illustration depicts a distinct UI state on a transparent 16∶9 canvas. **120 illustrations × 2 themes (light and dark) × 5 formats = 1,200 files**.
 
-| 文件 | 尺寸 | 用途 |
+| 格式 · Format | 尺寸 · Size | 用途 · Use |
 | --- | --- | --- |
-| 静态 SVG | 192 × 108 | 编辑、缩放和界面使用 |
-| PNG | 768 × 432 | 静态位图与设计稿 |
-| 动态 SVG | 192 × 108 | 可缩放动画，支持减少动态效果 |
-| 动态 WebP、GIF | 384 × 216 | 位图动画，6 FPS、3 秒循环 |
+| 静态 SVG · Still SVG | 192 × 108 | 编辑与缩放 · Editable vector artwork |
+| PNG | 768 × 432 | 静态预览与设计稿 · Previews and mockups |
+| 动态 SVG · Animated SVG | 192 × 108 | 支持减少动态效果 · Respects reduced motion |
+| 动态 WebP · Animated WebP | 384 × 216 | 网页动画 · Web animation |
+| 动态 GIF · Animated GIF | 384 × 216 | 文档与演示 · Docs and presentations |
 
-| 产品 | 场景数 |
+WebP 和 GIF 均为每秒 6 帧，3 秒循环。用户偏好减少动态效果时，请提供对应的静态图。
+
+WebP and GIF animations loop every 3 seconds at 6 fps. Offer the matching still image to users who prefer reduced motion.
+
+| 分类 · Category | 场景数 · Scenes |
 | --- | ---: |
-| 通用 | 59 |
-| 待办 | 18 |
-| 截图 | 17 |
-| 文档 | 13 |
-| 时钟 | 13 |
+| 通用 · Shared | 59 |
+| 待办 · To-do | 18 |
+| 截图 · Screen capture | 17 |
+| 文档 · Documents | 13 |
+| 时钟 · Clocks | 13 |
+| **合计 · Total** | **120** |
 
-## 浏览和使用
+## 浏览与下载 · Browse and download
 
-- **网页图库**支持搜索、产品筛选、中英切换、明暗主题和动静态预览。GitHub Pages 发布后，仓库首页的 **About** 区域提供图库入口。
-- **离线浏览**可解压完整素材包，打开其中的 `index.html`。包内还有状态清单 CSV、场景目录 JSON，以及浅色和深色总览。
-- **单张素材**可从 [素材目录](dist/assets) 选择主题和格式。文件名与 [场景目录](dist/catalog.json) 的 `id` 对应。接入 WebP 或 GIF 时，可以为启用减少动态效果的用户选用对应的静态图。
+解压[完整素材包](dist/assets/little-states-complete.zip?raw=true)，打开其中的 `index.html` 即可离线搜索、按产品筛选、切换中英文，并预览明暗主题和动画。包内附 CSV 清单、JSON 目录和两套主题的总览图。
 
-在仓库根目录运行下面的命令可以预览网页图库。然后打开 `http://127.0.0.1:8773/`。
+Extract the [full library](dist/assets/little-states-complete.zip?raw=true) and open `index.html` to browse offline. Search, filter by product, switch languages, and preview both themes with or without animation. The ZIP includes a CSV index, a JSON catalog, and a contact sheet for each theme.
+
+只需要一张插图？在[素材目录](dist/assets)中选择主题和格式，用[场景目录](dist/catalog.json)里的 `id` 查找同名文件。
+
+For a single illustration, choose a theme and format in the [asset folders](dist/assets). Match the filename to the scene’s `id` in the [catalog](dist/catalog.json).
+
+![浅色与深色插图对照 · Light and dark illustrations side by side](docs/little-states-preview.png)
+
+## 本地预览 · Local preview
+
+在仓库根目录运行以下命令，无需安装 npm 依赖。
+
+Run this command from the repository root. The gallery needs no npm packages.
 
 ```sh
 python3 -m http.server 8773 --bind 127.0.0.1 --directory dist
 ```
 
-## 试用单张插图
+打开[本地图库](http://127.0.0.1:8773/)或直接试用[没有搜索结果](http://127.0.0.1:8773/#scene/no-search-results)。在「应用示例」中查看插图在文档、搜索和待办界面中的效果。
 
-启动本地服务后，打开[没有搜索结果](http://127.0.0.1:8773/#scene/no-search-results)，也可以在「应用示例」中查看文档、搜索和待办三种界面。
+Open the [local gallery](http://127.0.0.1:8773/) or try [No search results](http://127.0.0.1:8773/#scene/no-search-results). Choose **In context** to see examples in document, search, and to-do interfaces.
 
-- **复制 SVG** 跟随下载格式。PNG 对应静态 SVG，WebP 和 GIF 对应动态 SVG。
-- **复制署名** 默认标记为未修改。改过颜色或形状时，请把「未修改」替换为实际改动。
-- **复制链接** 可直达当前场景。本地预览地址仅限本机，公开分享请使用部署后的网页。离线版隐藏此操作。
+| 操作 · Action | 说明 · How it works |
+| --- | --- |
+| 复制 SVG · Copy SVG | PNG 对应静态 SVG，WebP 和 GIF 对应动态 SVG。<br>PNG copies a still SVG. WebP and GIF copy an animated SVG. |
+| 复制署名 · Copy credit | 默认标注「未修改」。如有改动，请写明改动内容。<br>Replace “unchanged” with a description of any edits you made. |
+| 复制链接 · Copy link | 本地链接仅限本机，公开分享请用已部署的网址。离线版隐藏此操作。<br>Local links work only on your device. Share links from a deployed gallery. This option is hidden offline. |
 
-![浅色与深色插图对照](docs/little-states-preview.png)
+## 参与和维护 · Contributing
 
-## 参与和维护
+[贡献指南 · Contributing](CONTRIBUTING.md) · [设计规范 · Design guidelines](DESIGN_GUIDELINES.md) · [更新记录 · Changelog](CHANGELOG.md) · [发展计划 · Roadmap](ROADMAP.md) · [发布指南 · Publishing](PUBLISHING.md)
 
-[贡献指南](CONTRIBUTING.md) · [插图设计规范](DESIGN_GUIDELINES.md) · [更新记录](CHANGELOG.md) · [发展计划](ROADMAP.md)
+使用 Node.js 22 或 24 和 Python 3.9+ 构建项目。新增场景时，请先提供两套主题的全部十个素材文件。
 
-浏览图库无需安装 npm 包。重新构建时使用 Node.js 22 或 24 和 Python 3.9+。首次运行 `npm ci` 安装锁定版本的构建工具。
+Build with Node.js 22 or 24 and Python 3.9+. For each new scene, supply all ten files across both themes.
 
 ```sh
 npm ci
@@ -63,11 +84,17 @@ npm run build
 npm test
 ```
 
-构建命令从目录和每个场景的十份素材重新生成封面、明暗总览、CSV、离线包及 GitHub 源码包。Sharp 只用于预览排版。新增场景需要自行提供原始素材。首发说明和部署步骤见[发布指南](PUBLISHING.md)。
+构建脚本使用 Sharp 排版封面和总览图，并从现有素材和目录生成 CSV、离线包和源码包。
 
-## 许可
+The build uses Sharp for the cover and contact sheets. It also generates the CSV index, offline library, and source archive from the catalog and artwork.
+
+## 许可与署名 · License and attribution
 
 © 2026 [Eddie Wu](https://eddiewu.art)
 
-- **网站代码和工具**使用 [MIT](LICENSE)。
-- **插图、插图预览和场景目录内容**使用 [CC BY 4.0](dist/assets/LICENSE.txt)。允许商用和修改，请保留适当署名、许可链接，并说明修改。 [署名示例](dist/assets/ATTRIBUTION.md)
+- **网站代码和工具 · Website code and tools** — [MIT](LICENSE)
+- **插图、预览和场景目录 · Illustrations, previews, and catalog content** — [CC BY 4.0](dist/assets/LICENSE.txt)
+
+插图可商用和修改。请注明作者、附上许可链接，并说明修改内容。[署名示例](dist/assets/ATTRIBUTION.md)
+
+You may adapt the illustrations and use them commercially. Credit the creator, link to the license, and describe any changes. [Attribution example](dist/assets/ATTRIBUTION.md#attribution-and-reuse)
