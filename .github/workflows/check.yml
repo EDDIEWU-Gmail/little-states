@@ -1,0 +1,26 @@
+name: Verify and import Little States v2.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'EDDIEWU-Gmail/little-states' && github.event.repository.private && github.event.before == '26cf09bc7b535329df390581a9c8a141d7fbac09'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify archive, extract the project and check the gallery
+        run: |
+          echo '0cf02eba84b7af7e62e245b49c8272f1d3938ec7284531006624360e1eafa4a3  little-states-source.zip' | sha256sum -c -
+          unzip -q little-states-source.zip -x 'little-states/.github/workflows/*'
+          cp -R little-states/. .
+          node --check dist/app.js
+          python3 scripts/check_release.py
+          git add .github/ISSUE_TEMPLATE .github/PULL_REQUEST_TEMPLATE.md .gitignore *.md LICENSE package*.json dist docs scripts
+          git rm little-states-source.zip
+          test "$(git ls-files | wc -l)" -eq 1233
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add gallery, 120 illustration sets, documentation and release tools'
+          git push origin HEAD:main
