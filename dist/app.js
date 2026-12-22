@@ -15,7 +15,8 @@ try {
 }
 
 const state = {
-  lang: saved.lang === 'en' ? 'en' : 'zh',
+  // Older versions saved the default language even without a user choice.
+  lang: saved.language === 'zh' ? 'zh' : 'en',
   theme: saved.theme === 'dark' ? 'dark' : 'light',
   motion: ['static', 'animated'].includes(saved.motion)
     ? saved.motion
@@ -84,7 +85,7 @@ const copy = {
     instructions: '使用说明',
   },
   en: {
-    title: 'Empty states',
+    title: 'Illustrations for UI states',
     examples: 'In context',
     toIndex: 'Back to index',
     creditGuide: 'Attribution',
@@ -102,7 +103,7 @@ const copy = {
     ],
     heroLead: 'Illustrations',
     heroSerif: 'for UI states',
-    intro: 'Hand-drawn artwork for empty content, loading, errors, and feedback. Available in light and dark, still or animated.',
+    intro: '120 hand-drawn illustrations for empty states, loading screens, errors, permissions, and feedback. Still or animated, in light and dark themes.',
     coverCaption: 'No documents · No search results · Timer paused',
     catalog: 'Illustration index',
     browse: 'Browse illustrations',
@@ -131,7 +132,7 @@ const copy = {
     format: 'Download format',
     close: 'Close preview',
     view: 'View illustration',
-    count: n => `${n} illustration ${n === 1 ? 'scenario' : 'scenarios'}`,
+    count: n => `${n} ${n === 1 ? 'illustration' : 'illustrations'}`,
     loading: 'Loading illustrations…',
     loadError: 'Could not load the illustrations.',
     retry: 'Try again',
@@ -199,6 +200,7 @@ function render() {
 
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll('[data-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.aria)));
+  $('language').lang = state.lang === 'zh' ? 'en' : 'zh-CN';
   $('language').textContent = state.lang === 'zh' ? 'EN' : '中文';
   $('language').setAttribute('aria-label', state.lang === 'zh' ? 'Switch to English' : '切换为中文');
   $('search').placeholder = t('search');
@@ -218,7 +220,7 @@ function render() {
 
   try {
     const {lang, theme, motion} = state;
-    localStorage.setItem(preferenceKey, JSON.stringify({lang, theme, motion}));
+    localStorage.setItem(preferenceKey, JSON.stringify({language: lang, theme, motion}));
   } catch {
     // Preferences are still kept for the current view.
   }

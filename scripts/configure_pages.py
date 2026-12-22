@@ -20,7 +20,7 @@ def configure(dist, url, repo):
         "name": "Little States",
         "url": url,
         "image": url + "social.png",
-        "inLanguage": ["zh-CN", "en"],
+        "inLanguage": ["en", "zh-CN"],
         "mainEntity": {"@type": "ItemList", "numberOfItems": len(json.loads((dist / 'catalog.json').read_bytes())['states'])},
     }
     safe = escape(url)

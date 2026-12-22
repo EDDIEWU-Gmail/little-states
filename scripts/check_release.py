@@ -76,23 +76,29 @@ def verify(bundle_path=ASSETS / 'little-states-complete.zip'):
             require(bundle.read(prefix + filename) == source.read_bytes(),
                     f"Bundle notice is out of date: {filename}")
 
-        for name, local in (("README.md", "docs/offline.md"), ("动态样张预览.gif", "docs/cover.gif")):
+        for name, local in (("README.md", "docs/offline.md"), ("cover.gif", "docs/cover.gif")):
             require(bundle.read(prefix + name) == (ROOT / local).read_bytes(), f"Outdated file: {name}")
-        rows = csv.DictReader(io.StringIO(bundle.read(prefix + "状态清单.csv").decode("utf-8-sig")))
-        fields = ["number", "id", "name", "category", "product", "scenario", "action"]
+        rows = csv.DictReader(io.StringIO(bundle.read(prefix + "index.csv").decode("utf-8-sig")))
+        fields = ["number", "id", "en", "descriptionEn", "name", "category", "product", "scenario", "action"]
         require([list(row.values()) for row in rows] == [[item[k] for k in fields] for item in states],
                 "Bundle CSV differs from the catalog.")
         offline = bundle.read(prefix + "index.html").decode("utf-8")
+        web = (DIST / "index.html").read_text(encoding="utf-8")
+        for page in (web, offline):
+            require('<html lang="en"' in page and 'id="language"' in page and '>中文</button>' in page,
+                    "Expected an English gallery with a Chinese language switch.")
+        require('data-t="downloadIndex">Download index' in offline and 'data-t="downloadAll"' not in offline,
+                "Offline download button must point to the CSV index.")
         listing = re.search(r'<script id="catalog-data" type="application/json">(.*?)</script>', offline)
         require(listing is not None, "Offline gallery is missing its embedded catalog.")
         require(json.loads(listing[1]) == catalog, "Offline gallery catalog differs from the web gallery.")
         svg_data = re.search(r'<script id="svg-data" type="application/json">(.*?)</script>', offline)
         require(svg_data is not None, "Offline SVG data missing.")
         svgs = json.loads(svg_data[1])
-        require('data-asset-root="."' in offline and 'href="状态清单.csv"' in offline,
+        require('data-asset-root="."' in offline and 'href="index.csv"' in offline,
                 "Offline paths missing.")
         require(len(svgs) == 4 * len(states), "Unexpected offline SVG count.")
-        for name in ("预览总览-dark.png", "预览总览-light.png", "动态样张预览.gif", "动态样张预览.webp"):
+        for name in ("contact-sheet-dark.png", "contact-sheet-light.png", "cover.gif", "cover.webp"):
             require(bundle.getinfo(prefix + name).file_size > 0, f"Missing preview: {name}")
         for filename in ("app.js", "style.css", "favicon.svg", "social.png"):
             require(bundle.read(prefix + filename) == (DIST / filename).read_bytes(),
