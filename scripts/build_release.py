@@ -16,12 +16,12 @@ BUNDLE = ASSETS / "little-states-complete.zip"
 def offline_html(catalog, svgs):
     html = (DIST / "index.html").read_text(encoding="utf-8")
     html = html.replace('data-theme="light"', 'data-theme="light" data-asset-root="."', 1)
-    html = html.replace('href="assets/little-states-complete.zip"', 'href="状态清单.csv"')
-    html = html.replace('data-t="downloadAll">下载全部', 'data-t="downloadIndex">下载清单')
+    html = html.replace('href="assets/little-states-complete.zip"', 'href="index.csv"')
+    html = html.replace('data-t="downloadAll">Download all', 'data-t="downloadIndex">Download index')
     html = html.replace('src="assets/', 'src="').replace('href="assets/', 'href="')
     html = re.sub(r'((?:href|src)="(?:style\.css|app\.js))\?[^"]+(")', r"\1\2", html)
-    html = html.replace('<!-- offline-links -->', '''<a class="text-link" href="catalog.json" data-t="catalogJson">状态映射 JSON</a>
-        <a class="text-link" href="README.md" data-t="instructions">使用说明</a>''')
+    html = html.replace('<!-- offline-links -->', '''<a class="text-link" href="catalog.json" data-t="catalogJson">Catalog JSON</a>
+        <a class="text-link" href="README.md" data-t="instructions">Usage notes</a>''')
     for key, value in [('catalog', catalog), ('svg', svgs)]:
         data = json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         html = html.replace("</body>", f'  <script id="{key}-data" type="application/json">{data}</script>\n</body>')
@@ -31,9 +31,10 @@ def offline_html(catalog, svgs):
 def index_csv(states):
     text = io.StringIO(newline="")
     writer = csv.writer(text, quoting=csv.QUOTE_ALL)
-    writer.writerow(["编号", "文件名", "状态", "类型", "产品", "典型场景", "建议按钮"])
+    writer.writerow(["Number", "ID", "Title", "Description", "Title (zh)", "Category (zh)",
+                     "Product (zh)", "Scenario (zh)", "Action (zh)"])
     for item in states:
-        writer.writerow([item[key] for key in ("number", "id", "name", "category", "product", "scenario", "action")])
+        writer.writerow([item[key] for key in ("number", "id", "en", "descriptionEn", "name", "category", "product", "scenario", "action")])
     return text.getvalue().encode("utf-8-sig")
 
 
@@ -64,13 +65,13 @@ def build():
     files.update(NOTICE_FILES)
     files.update({
         "README.md": ROOT / "docs/offline.md",
-        "状态清单.csv": index_csv(states),
-        "动态样张预览.gif": ROOT / "docs/cover.gif",
-        "动态样张预览.webp": previews / "cover.webp",
+        "index.csv": index_csv(states),
+        "cover.gif": ROOT / "docs/cover.gif",
+        "cover.webp": previews / "cover.webp",
     })
     svgs = {}
     for theme in ("light", "dark"):
-        files[f"预览总览-{theme}.png"] = previews / f"{theme}.png"
+        files[f"contact-sheet-{theme}.png"] = previews / f"{theme}.png"
         for item in states:
             for folder, ext in FORMATS.items():
                 name = f"{theme}/{folder}/{item['id']}.{ext}"
@@ -78,9 +79,9 @@ def build():
                 if ext == "svg":
                     svgs["./" + name] = files[name].read_text(encoding="utf-8")
     files["index.html"] = offline_html(catalog, svgs)
-    archive(BUNDLE, f"产品缺省插图库-{len(states)}款动态手绘版", files, verify)
+    archive(BUNDLE, f"little-states-{len(states)}", files, verify)
     sources = {name: ROOT / name for name in (
-        ".gitignore", "LICENSE", "README.md", "README.en.md", "PUBLISHING.md",
+        ".gitignore", "LICENSE", "README.md", "README.en.md", "README.zh-CN.md", "PUBLISHING.md",
         "DESIGN_GUIDELINES.md", "CONTRIBUTING.md", "ROADMAP.md", "CHANGELOG.md",
         "package.json", "package-lock.json",
     )}
